@@ -12,13 +12,13 @@ class AuthService{
 
             const hashed=await bcrypt.hash(password,12);
 
-            password= hashed;
+            return await Repositories.CreateUser({username,email,password: hashed});
 
         }catch(error){
             logger.debug(`Register Service Error ${error.message}`);
         }
 
-        return await Repositories.CreateUser({username,email,password});
+        
      }
 
      async loginUser({email,password}){
